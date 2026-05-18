@@ -17,36 +17,36 @@ def generate_arrangements_with_repetition(letters, k):
 
 
 def get_indices(lst):
-    """
-    Retourne la liste de tous les indices d'une liste.
-    
-    Args:
-        lst: La liste dont on veut les indices
-    
-    Returns:
-        Une liste contenant tous les indices
-    
-    Exemple:
-        >>> get_indices(['a', 'b', 'c'])
-        [0, 1, 2]
-    """
-    return list(range(len(lst)))
+ return list(range(len(lst)))
 
 
-def generate_arrangements_without_repetition(indices):
+def generate_arrangements_without_repetition(indices, k):
     from itertools import permutations
-    
-    # Générer toutes les permutations (arrangements sans répétition)
-    arrangements = list(permutations(indices))
-    
+    arrangements = list(permutations(indices, k))
     return arrangements
 
+def delete_indice_from_word(word,indiceArray):
+    wordList = list(word)
+    # word=word.copy()
+    print(wordList)
+    print(indiceArray)
+    wordDeleted = ''
+    for w in range(len(wordList)):
+           print(f"Checking index {w} in word")
+           if w not in indiceArray:
+                # print(f"Keeping index {wordList.index(w)} in word")
+                wordDeleted += wordList[w]
+            # wordList.remove(wordList[indice])
+    return wordDeleted
 
 # Exemple d'utilisation avec votre ensemble de lettres
 if __name__ == "__main__":
     mot ="test"
-    print(generate_arrangements_without_repetition(mot))
-    
+    indices = get_indices(mot)
+    tab=generate_arrangements_without_repetition(indices, 2)
+    print(delete_indice_from_word(mot,tab[6]))
+
+
 #     # Votre ensemble de lettres
 #     lettres = "abdefghijklmnoprsttyz"
     
